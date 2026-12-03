@@ -1,7 +1,26 @@
-# Person 3: status and hand-over (8 Nov 2026)
+# Person 3: status and hand-over (updated 3 Dec 2026)
 
 Person 3 owns the claim extractor, the plan figures and the planted claims (work split p.3),
 plus the report's Introduction and Related Work. Full history: `p3/WORKLOG.md`.
+
+## Phase 3 (Dec 2026): sowing-window dataset, evaluation labels
+
+| Task | State | Where |
+|---|---|---|
+| Sowing-window dataset v2.1 | Done: 380 rainfed Kharif windows (376 unique), 104 plans, 103 districts; 356 extracted + 24 missed windows added (team vote, 3 Dec) | `p3/verify_sowing.py` → `verified_sowing_claims.csv` (Drive) |
+| Hand check against the PDF pages | 356/356 ok (P1 99, P3 257); the 24 added: pending (P1) | `DOCS/checklists/` |
+| 50-claim human–human double check | Pending: P4 17 RJ/TS rows, P1 33 MH/KA rows | `check_double_check_33_Maharashtra_Karnataka.html` |
+| Datasheet, Data section (Section 3) | Done for v2.1; TODOs for the two pending checks | `DOCS/dataset/DATASHEET.md`, `p3/report/data_section.tex` |
+| Evaluation set (300 = 200 real + 100 planted) | Done (10 Nov) | `data/processed/eval/` (Drive) |
+| Labelling guide and sheets | Guide v0.3.1 (P1 + L2 label, P3 adjudicates); pilot 40, main 88 + 88 | `labelling_guide_v0.3.1.md`, `p3/make_labelling.py` |
+| Agreement, adjudication, final labels | Tools ready; waiting for the labels | `python -m p3.score_labels`, `python -m p3.adjudicate` |
+| Eval-set and labelling text for the paper | Draft; agreement numbers to fill in | `p3/report/eval_set_section.tex` |
+| P2 analysis on v2.1 | Rerun by P3 with P2's code (reproduces P2's 356 outputs exactly first) | `DOCS/P2_v2.1_380_2026-12-03.zip` |
+| Release | Folder ready, upload after the pending checks | `DOCS/release_v2.1_draft/` |
+
+Tests: `python -m pytest p3/tests` (92 pass).
+
+## Phase 2 (Nov 2026)
 
 ## Done
 

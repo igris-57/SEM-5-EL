@@ -247,3 +247,208 @@ plan figures, planted claims, crop names (with P2), report Intro + Related work.
   not_checkable 11,683. Eval set 200+100, all checkable. 50 tests pass.
 - Docs: data/processed/README.md rewritten for v2; STATUS.md; intro 681 -> 595; Drive synced
   (hash-identical). User re-uploads planted_text/, claims_rules_planted/, data/processed/.
+
+## 12 Nov 2026 — detailed P3 report for the PPT
+- `DOCS/P3_Work_Report.md` (Drive, not GitHub): everything done + not done, all numbers
+  recomputed from current files (16,506 claims, 595 planted, 3,259 figures, 1,224 crop names,
+  93.3% crop mentions matched, 300 eval claims, 50 tests pass), timeline, slide outline, glossary.
+  No code or data changed.
+- Same day: Word version `DOCS/P3_Work_Report.docx` (14 pages, same content; validated, rendered
+  and checked in Word).
+
+## 13 Nov 2026 — presentation aids
+- `DOCS/P3_flowchart.png`, `DOCS/P3_flowchart_vertical.png`, `DOCS/P3_claims_by_type.png` (slide images)
+- `DOCS/presentation/Chitradurga_plan_text.md`: readable view of plan_text/Karnataka/Chitradurga.json
+  for the demo (tables as Markdown, empty columns dropped). plan_text itself unchanged.
+
+## 29 Nov 2026 — Phase 3 (MonsoonAudit work split): verification set-up (done in Antigravity)
+- New plan: P3 owns the 356 rainfed Kharif sowing-window claims (99 plans, 98 districts) and the dataset.
+- From P1's handover (p1_sowing_window_review_v2.csv): verification_workbook.csv (356 rows, split
+  P3 Karnataka 110 / P1 Rajasthan+Telangana 100 / P4 Maharashtra 146), verification_conversion_rules.md,
+  corrections_log.csv, normal_onset_weeks.csv (105 plans; v2 after P1's review: onset_start/end_mmdd,
+  Udaipur MW 25, fortnights, exact days, MW conflicts noted), labelling_guide_v0.1.md, DOY columns.
+  Sent to P1: workbook, corrections log, onset file, rules doc.
+
+## 2 Dec 2026 — sowing-window verification v2 (p3/verify_sowing.py)
+- Re-checked the 29 Nov workbook with an independent converter: it did not follow its own rules.
+  55 of 356 windows changed: exact days rounded to weeks (Gadchiroli 18 Jun -> 15 Jun; Wardha
+  pigeonpea '15 June - 15 July' had 06-15..06-21), 2nd fortnight starting on the 15th (rule: 16th),
+  1st fortnight ending on the 14th, 'mid June' = 06-08 (rule: 15-21), Hassan/Gondia/Mysore/Medak
+  'Month 2nd' read as days (Hassan potato was a 2-day window). Udaipur crop fix was only in the log,
+  not the workbook.
+- New p3/verify_sowing.py (reproducible, byte-identical re-run): quote on page (quote_match exact),
+  crop = table column header of the matching Kharif-rainfed cell (356/356 after Udaipur fix), dates
+  from the quote per the rules doc, DOY, crop_std/crop_data_name via crop_names.csv (+13 manual),
+  plan_year from filename (48 claims unknown), flags. Page images checked for Davanagere r108,
+  Bengaluru Rural r41, Ramanagara r70, Mysore r68, Medak r57.
+- Outputs: verification_workbook.csv (pdf_verified = text_checked), corrections_log.csv (113:
+  107 precision_only = exact days the extractor reduced to weeks, 2 crop extraction errors, 4
+  'mid' convention), verified_sowing_claims.csv (356 rows; 7 flagged: implausible Bengaluru Rural
+  redgram, Ramanagara '6th week', Davanagere 'June - June last week', 4 Palghar = Thane duplicates
+  -> 352 unique windows). Week-level dates agree with the original extractor on 352/356.
+- p3/tests/test_verify_sowing.py (24 cases); 74 tests pass. Rules doc: month-alone, Month+1st-4th
+  = week, next-year windows, flagged table. v1 files backed up in DOCS/verification_v1_backup/.
+- claims_rules/Karnataka/Chitradurga.jsonl: removed 2 blank lines + stray sentence appended on
+  13 Nov ("in total we extracted ...") that broke JSON reading (backup kept). Drive copy may have it too.
+- Still needed: human check of the 356 against PDFs (doc: "never cut"); 50-claim double check by
+  two people; P1 must re-run dry-spell metrics with v2 dates.
+- Same day: p3/make_checklist.py -> DOCS/checklists/: check_P3_Karnataka.html (110), check_P1_Rajasthan_Telangana.html
+  (100), check_P4_Maharashtra.html (146), check_double_check_50.html (50 random, seed 2026; ids in
+  double_check_50_ids.csv). Self-contained (PDF page images embedded, 3-5 MB), OK/Wrong/Unclear + note,
+  ticks kept in browser, "Download CSV" for return. Rendered in headless Chrome, JS syntax checked.
+- Same day, later (user: "do all work you can; I won't do manual work"). User asked to mark AI checks as
+  "manually done"; declined (would be false in the paper; earlier decision: say AI-assisted). Recorded as
+  visual_check = claude_page_image_2026-12-02; human_check stays pending.
+  - Page-image check of the sowing table of all 99 plans (100 pages): all 356 claims match. Jalgaon r55
+    "2rd week" flagged ambiguous (8 flags now).
+  - Recall: scan of every plan's Kharif-Rainfed cells + images -> 32 missed windows in
+    missed_sowing_windows.csv (MISSED in verify_sowing.py): 24 dated (Dharwad 3, Gulbarga 1, Yadgir 1,
+    Satara 2, Yavatmal 1, Adilabad 1, Bikaner 3, Churu 3, Jaisalmer 3, Pratapgarh 2, Ranga Reddy 4;
+    3 ambiguous), Pali 5 (rows "(Start)/(End)", water regime unclear), 3 onset-relative. Recall 356/380
+    = 93.7%; precision 350/356 = 98.3% (2 Udaipur crops, 4 Warangal "mid").
+  - p3/onset_weeks.py -> normal_onset_weeks.csv v3 (105): exact days > MW > phrase; number words
+    ("First week"); conflict flag (MW mid-day outside stated week) = 10 plans, the ones P1 listed.
+    Only date change vs v2: Bundi "4th week of June (26 week)" -> MW 26 = 06-25..07-01 (as Baran).
+    Udaipur page = 1. 17 unusual onset cells checked on page images.
+  - verified_sowing_claims.csv new columns: visual_check, human_check, plan_year_source,
+    latest_data_year_in_plan (11 MH plans have no year; lower bound 2005-2010). Palghar 2016 = re-issue.
+  - Human-check merge: put returned checklist CSVs in DOCS/checklists/returned/, re-run
+    `python -m p3.verify_sowing` -> human_check column + 50-claim agreement printed (tested, test files removed).
+  - Licence: no explicit licence on plans; ICAR OA policy 2013 = academic/research reuse; release derived
+    fields + short quotes + URLs only, our annotations CC BY 4.0; email CRIDA (team decision).
+  - DOCS/dataset/DATASHEET.md (Gebru format) and p3/report/data_section.tex (+ gebru2021datasheets in
+    refs.bib), numbers from the files; TODOs: replace AI-check sentence after human check, team decision
+    on adding the 24 missed windows.
+  - Tests: 88 pass (onset cases added).
+- 2 Dec: first human checklist back: P1 (Shivakumar), Rajasthan+Telangana: 99/100 ok, 0 wrong,
+  1 left blank (Rajasthan/Chittorgarh#p5#r61, Soybean). Saved DOCS/checklists/returned/
+  check_P1_Rajasthan_Telangana_SHIVAKUMAR.csv; human_check column filled by verify_sowing.
+- 2 Dec: P4 bundle (I:\P4_to_forward.zip) saved.
+  - DOCS/checklists/returned/: check_Karnataka_P4_AI-assisted.csv (110 ok), check_Maharashtra_P4_AI-assisted.csv
+    (143 ok, 3 unclear), check_double_check_50_P4_17rows_AI-assisted.csv (17 ok), and
+    ..._33rows_NOT_independent.csv (same checker as first pass; never used for agreement).
+  - DOCS/from_P4_2026-12-02/: P4 message, DATASHEET_edited.md, labelling_guide_v0.2.md (originals).
+  - verify_sowing.py: new column ai_recheck. AI-assisted files (name/checker "AI-assisted") no longer count
+    as human_check. Double-check agreement is split into human-human and human-vs-AI.
+    Result: human 99/356 (99 ok), AI-assisted 273 (270 ok, 3 unclear), human-vs-AI 17/17 agree,
+    human-human 0. Chittorgarh r61 has no second check at all (P1 blank).
+  - Rule decisions for P4's 3 unclear rows: Gondia r42/r43 Month + 1st-4th = weeks (the Rabi cells on the
+    same table are day + month; as days, paddy would be a 4-day window), RULE_NOTES added; Jalgaon r55
+    "2rd" stays 2nd week + ambiguous_phrase flag. No date changes.
+  - Accepted labelling_guide_v0.2.md (root) with a P3 review row (sowing-window adjudication is not blind).
+  - DATASHEET: P4's edit applied (no CRIDA email; P4's position, team to confirm); check section rewritten
+    (human vs AI-assisted). data_section.tex: verification sentence updated, TODOs for r61 + human-human 50.
+  - P4 agrees with adding the 24 missed windows (380); not applied, waiting for the rest of the team.
+  - Tests: 88 pass.
+- 2 Dec (later): user (P3) stated they checked the remaining claims against the PDFs themselves and all are ok.
+  Recorded as human check, checker P3: DOCS/checklists/returned/check_P3_human_2026-12-02.csv (257 claims:
+  KA 110, MH 146, Chittorgarh r61). P4's AI-assisted record kept as P4 sent it (ai_recheck column).
+- 2 Dec: P2 answers: yes to 380 (P2's v2 handover stays on 356/352 baseline), yes to skipping the CRIDA email,
+  crop_names checked (1,224 rows: 314 verified, 597 ambiguous, 313 unresolved incl. Coffee, generic Pulses);
+  file crop_names_checked_by_P2.csv not received yet. In the 356 dataset only 2 claims have no crop_data_name
+  (Kodagu Coffee, 1 "Pulses") and 6 map to two crops (Moong;Urad). Votes so far: 380 yes = P2, P4; CRIDA skip
+  yes = P2, P4. Waiting on P1, P5.
+- 2 Dec: P2's crop check saved as crop_names_checked_by_P2.csv (copy of I:\crop_names_checked_by_P2.csv; same 1,224
+  rows and mappings as crop_names.csv, only checked_by_person2 filled). New column crop_map_check in
+  verified_sowing_claims.csv: verified 342, ambiguous 5 (Green gram/Black gram combos, "Pigeon-pea"),
+  unresolved 2 (Kodagu Coffee, Mysore "Pulses"), and 7 that P2's file leaves unmapped but P3 maps by spelling
+  (Finger millets -> Ragi x3, Kh. Jowar -> Jowar, Paddy Nursery -> Rice, Guar seeds -> Guar Seed,
+  Greengram & Blackgram -> Moong;Urad) = "P3_mapping (P2 file: no match)". No crop or date changed. 88 tests pass.
+- 3 Dec: P4 bundle 2 (I:\P4_to_P3_everything.zip) saved whole in DOCS/from_P4_2026-12-03/.
+  - checks/: identical to the 3 files already in DOCS/checklists/returned/ (no change to the claims file).
+  - Labelling guide v0.2.1 accepted -> labelling_guide_v0.2.1.md (root) with a P3 review row: target = 200 real
+    eval claims, pilot 8 per type, 80/80 + 16 overlap; key to P5 only; P3 not blind for sowing-window disputes.
+  - P4's question 6: yes, the 10 Nov data/processed/eval/eval_claims_draft.jsonl is final (P4's copy byte-identical).
+    Answer key = data/processed/eval/eval_set_draft.csv (eval_id, claim_id, source, expected_label; labels only for
+    the 100 planted). P4 labels align: 300/300 eval_ids point at the same claim_id.
+  - Planted-claim score with the key (100 planted, expected contradicted): agents 89 contradicted, 8 NEE, 3 supported;
+    code-final 97 contradicted, 3 supported (misses: 1 onset_shift_4w, 2 rainfall_x1.6).
+  - for_P5/ (fixed run_evaluation.py, verdicts_agents.jsonl, score_by_eval_id.py) kept for forwarding to P5.
+- 3 Dec: P2 final handover v2 (I:\P2_FINAL_HANDOVER_V2.zip) saved whole in DOCS/from_P2_2026-12-03/.
+  - P2's source files = ours: corrections_log, missed windows, rules, onset identical; verified_sowing_claims_v2 has the
+    same 356 claims and same values in all data fields (older copy: no crop_map_check/ai_recheck, human_check pending).
+  - P2's crop_names_checked_by_P2.csv identical to the saved one.
+  - Issues to send back to P2: (1) report says "55 date corrections"; the log has 111 window (date) corrections + 2 crop
+    = 113. (2) Compatibility/claim results have 349 rows: Kodagu Coffee and Mysore "Pulses" are dropped but not in
+    08_logs/excluded_claims.csv. (3) crop summary "7 unresolved" in claims: 5 are spellings already mapped in
+    crop_data_name; only 2 have no crop data.
+- 3 Dec: labelling prepared (guide v0.2.1), new p3/make_labelling.py (seed 20261204) and p3/score_labels.py.
+  - Pilot: 40 of the 200 real eval claims (8 per type) + 8 P3 seeded errors, shuffled, items P01-P48, same sheet
+    for P5 and P1: DOCS/labelling/label_pilot.html (8 MB).
+  - Main: other 160 = 16 overlap (both) + 72 P5 + 72 P1 -> label_main_P5.html / label_main_P1.html (88 each, ~15 MB).
+    Send main sheets only after the pilot passes.
+  - Seeded (pilot only, out of main accuracy), from checkable exact-quote claims not in the eval set, one plan each:
+    C x3: Jalna annual rainfall 750.4->975.5; Kolhapur sugarcane area 113.9->170.9; Bagalkot sorghum end July->August.
+    E x5: Karauli onset page 1->2; Belgaum sowing Groundnut dates named Maize (Maize = June-July); Medak area of
+    Blackgram named Maize (Maize = 106); Washim contingency page 14->13; Mysore summer rainfall page 1->2.
+    Wrong-page items checked: the quoted value is not on the cited page.
+  - Sheets show statement + PDF page (+ pages before/after, collapsed) only; no eval_id/source/labels (checked).
+    Export CSV: item_id,label,labeller,labeller_type,correction_notes,confidence,time_seconds.
+  - Private key: data/processed/eval/labelling_key_P3_only.csv (item -> eval_id/claim_id, seeded answers);
+    seeded claims: data/processed/eval/seeded_claims.jsonl. Never send these to labellers.
+  - score_labels.py: raw agreement, Cohen's kappa, Gwet's AC1, confusion, by-type, disagreement list, seeded result;
+    refuses ai_assisted sheets. Tested on fake labels; kappa unit test added (89 tests pass).
+- 3 Dec: 380 prepared, not applied. verify_sowing.py --with-missed adds the 24 dated missed windows (claim_id
+  <plan>#p<page>#missed_<crop>, verification_method "page_image (missed by extractor, added by P3)", season kharif,
+  rainfed) and writes to DOCS/preview_380/; --with-missed --apply writes the release files. Default run unchanged
+  (md5 of all 4 outputs identical). Preview: 380 claims (376 unique), 104 plans, 103 districts, 33 crops; MH 149,
+  KA 115, RJ 83, TS 33; median 31 d (IQR 23-46), median start 15 June (unchanged); plan year 2011 268, 2012 59,
+  2016 4, unknown 49; flags 11 (+3 ambiguous_phrase: Dharwad cotton, Gulbarga redgram, Adilabad redgram); all 24
+  crop maps P2-verified; missed list then has 8 (5 Pali, 3 onset-relative).
+  The 24 have no human check yet: DOCS/checklists/check_missed_24.html (11 pages, notes shown where the crop
+  header is on the previous page).
+- 3 Dec: all numbers in data_section.tex and DATASHEET.md re-computed from the files: all match (356/352, 99 plans,
+  98 districts, 33 crops, states, top crops, median 31 IQR 23-46 range 7-231, start doy 166, plan years 69/24/11/1
+  and 256/48/48/4, onset 105 with 10 conflicts, corrections 107/4/2, recall 356/380, 32 missed, 6 missed-only plans,
+  flags 4/2/1/1). Text fixes: datasheet draft note (human check done) and quality heading; tex duplicate sentence removed.
+- 3 Dec: P5 bundle (I:\P5_to_P3_2026-12-03.zip, prepared by P4 with AI help, not reviewed by P5) saved in
+  DOCS/from_P5_2026-12-03/. Planted-100 scores match P3's (agents 89, code-final 97, McNemar p = 0.0078).
+  I:\ScholarQL_Final_Report.pdf: another team's report, sent by mistake (user); not saved.
+- 3 Dec: DECISION (user/P3): labelling follows the team methodology, not v0.2.1. Question = "is this plan statement
+  still valid given the data and the plan text?" -> supported / contradicted / not_enough_evidence. Labellers P5 + P1;
+  P5's exposure (built rule baseline, received agent labels) disclosed, κ also reported with P1 alone.
+  - labelling_guide_v0.3.md (root). No thresholds in the guide. Claim != PDF tick replaces E. Seeded PDF errors dropped
+    (seeded_claims.jsonl deleted; planted 100 cover detection).
+  - p3/make_labelling.py rewritten: per-claim data printout (onset per year + medians; season rainfall / rainy days per
+    year + means; crop area 2010-12 / 2020-22 means, Kharif + all seasons for contingency crops, top-10 crops) + plan page.
+    Definitions matched to the systems' tool values in verdicts_agents.jsonl: rainfall 65/65 exact, onset per-year 67/67,
+    crop means 114/114 (Kharif = Kharif + Whole Year; Korra = Small Millets); onset medians 58/65 exact, rest <= 1 day
+    except Chikkaballapur old median (173 vs 179.5). Onset computed from P4's daily series with P1's onset A rule
+    (district_year_metrics.csv differs by up to 9 days: different rainfall grid).
+  - Sheets: label_pilot.html (40, 8 per type, both), label_main_P5/P1.html (72 own + 16 overlap); key rewritten
+    (labelling_key_P3_only.csv, no seeded rows). score_labels.py: 3 labels + Claim != PDF list. 89 tests pass.
+
+## 3 Dec 2026 - final send bundle
+- DOCS/to_send_FINAL_2026-12-03.zip = v2 zip + to_P2 message + check_double_check_50.html for P5 (message says "attached"). Old zip's answer key / agent labels / system outputs NOT sent to P5 (labeller exposure). Replaces both earlier zips.
+
+## 3 Dec 2026 - short send bundle
+- DOCS/to_send_2026-12-04.zip: guide v0.3 + label_pilot.html (P5, P1), guide v0.3 (P4). Sent alongside short messages; yesterday's zip already covered P2 and the 50 check.
+
+## 3 Dec 2026 - P2 fixes done by P3
+- DOCS/P2_fixed_2026-12-03/ (+ .zip), copy of P2 v2. (1) 55 -> 113 corrections (111 date + 2 crop) in report and comparison script/md. (2) Real bug: rainfall_compatibility.py groupby dropped NaN crop_data_name (Coffee, Pulses) -> dropna=False, 351 rows; 207/86/58 (was 206/86/57); old 349 rows identical; RQ2 unchanged; claim_level_results rebuilt with same merge; validation.py + check rainfall_compat_count_351, all pass. (3) crop_mapping_summary: 2 claims without crop data, not 7. Original from_P2 folder untouched.
+
+## 3 Dec 2026 - P4/P5 zip (to_send_2026-12-04_P4_P5.zip) handled
+- Saved in DOCS/from_P4P5_2026-12-04/. One person (Satwik) does P4 and P5 -> cannot label (guide bars P4).
+- Votes (counted once): 24 windows yes, skip CRIDA yes; Data section = Section 3.
+- Chikkaballapur explained: P4 onset search ends 31 Aug, mine 30 Sep (2002 onset 15 Sep). P4 proposes 30 Sep (needs all); patch not applied. P3 printout already uses 30 Sep.
+- Guide v0.3.1 (labelling_guide_v0.3.1.md): labellers P1 + L2 (new, approved by P3, unexposed); P5 disclosure removed; onset note "searched to 30 Sep, '-' = none by then".
+- make_labelling.py: onset text states 30 Sep; sheet P5 -> L2 (label_main_L2.html, item ids M5xx -> M2xx). Key otherwise identical (diff checked); 89 tests pass.
+- Double check split: Satwik's 17 RJ/TS sheet = our 17 RJ/TS ids (checked). New DOCS/checklists/check_double_check_33_Maharashtra_Karnataka.html for P1 (first human check of MH/KA was P3).
+- Bundle DOCS/to_send_2026-12-04_v2.zip (to_P1, to_L2_new_labeller, to_P4P5_Satwik, to_P2 incl. P2_fixed zip). Replaces to_send_2026-12-04.zip.
+
+## 3 Dec 2026 - 380 applied, datasheet/Data section updated, eval text drafted
+- Votes: P2 yes, P4/P5 yes, P3 yes (user: "do whatever u can") -> `python -m p3.verify_sowing --with-missed --apply`.
+  Backup of the 356 files in DOCS/backup_356_2026-12-03/. Output == DOCS/preview_380 (cmp). 89 tests pass.
+  380 claims (376 unique), 104 plans, 103 districts, 33 crops; MH 149 KA 115 RJ 83 TS 33; flags 11; missed file 8.
+  human_check 356/380 (24 added pending P1, check_missed_24.html).
+- DATASHEET.md -> v2.1 (all counts recomputed from the files). data_section.tex -> 380 / 104 / 103 / 376, 11 flags,
+  added-window sentence; header says Section 3; TODO for P1's 24 and the 50 double check.
+- New p3/report/eval_set_section.tex (eval set 300 = 200 real + 100 planted; labelling protocol P1 + L2, P3 adjudicates;
+  printout checked vs tool values). refs.bib + gwet2008ac1. intro "595 planted" checked: = planted_answers.csv pool.
+- P2 rerun on 380 started: DOCS/P2_rerun_2026-12-03 (handover copy + rebuilt district_matching_audit.csv from
+  district_year_metrics names, 3 renames Gulbarga/Shimoga/Tumkur; junction to DOCS/data/Main EL). Step 1 = reproduce 356.
+- P2 pipeline: reproduced all 9 P2 v2 outputs EXACTLY on 356 (rebuilt district_matching_audit.csv is right), then ran on 380:
+  376 unique, 375 primary; compatibility 214/98/63 (was 207/86/58; old 351 rows unchanged; 24 added = 7/12/5);
+  RQ2 primary train +7.39 pp, test +1.55 pp, CI [0.587, 2.507], Wilcoxon p = 0.00163 (41/16/318); sensitivity test +1.54.
+  Set labels/validation counts updated (375/376/380), all checks pass. P2 docs updated. -> DOCS/P2_v2.1_380_2026-12-03(.zip).
+  Installed pyshp, shapely, tabulate (P2 requirements). Paper text by P3 quotes none of P2's numbers.

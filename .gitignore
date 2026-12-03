@@ -44,3 +44,33 @@ desktop.ini
 # ---- Python environments ----
 .venv/
 venv/
+
+# ---- P3 sowing-window dataset and Phase 3 hand-overs (Drive only, 3 Dec 2026) ----
+/verified_sowing_claims.csv
+/normal_onset_weeks.csv
+/missed_sowing_windows.csv
+/corrections_log.csv
+/verification_workbook.csv
+/crop_names_checked_by_P2.csv
+/district_year_metrics.csv
+DOCS/*.zip
+DOCS/*.docx
+DOCS/*.pptx
+DOCS/*.png
+DOCS/*.csv
+DOCS/*.md
+DOCS/backup_356_*/
+DOCS/checklists/
+DOCS/dataset/
+DOCS/from_*/
+DOCS/labelling/
+DOCS/presentation/
+DOCS/preview_380/
+DOCS/release_*/
+DOCS/to_send*/
+DOCS/verification_v1_backup/
+DOCS/P2_*/
+# labelling guides and conversion rules are team documents (Drive)
+/labelling_guide_v*.md
+/verification_conversion_rules.md
+.vscode/

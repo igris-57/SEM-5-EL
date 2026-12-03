@@ -1,0 +1,45 @@
+% Person 3 -- Paper subsection: evaluation set and human labels (goes in the evaluation section).
+% IEEEtran conference format. Include with \input{eval_set_section}.
+% Numbers from data/processed/eval/eval_set_draft.csv (p3/evalset.py, seed 2026), labelling_guide_v0.3.1.md,
+% p3/make_labelling.py (seed 20261204). Draft 3 Dec 2026.
+% TODO after the pilot: kappa, AC1, raw agreement (python -m p3.score_labels), adjudication counts.
+% TODO team: name L2 in the acknowledgements, or say "a volunteer outside the team".
+% TODO P4/P5: onset search window -- this text says 30 Sep; change if the team keeps 31 Aug.
+
+\subsection{Evaluation set}
+\label{sec:evalset}
+We evaluate the checkers on 300 claims from 94 plans, drawn with a fixed seed from the core
+districts only: the five pilot districts used during development, and the Palghar plan, which
+repeats the Thane figures, are excluded. Two hundred are \emph{real} claims, 40 of each type:
+normal monsoon onset, sowing window, normal rainfall, crop area and contingency crop change.
+They come from 81 plans and are spread over the four states (Karnataka, Maharashtra and
+Rajasthan 51 each, Telangana 47). The other 100 are \emph{planted} errors with a known answer:
+25 each of an onset moved by four weeks, a sowing window moved by six weeks, a normal rainfall
+multiplied by 1.6, and a crop the district does not grow (15 in contingency crop changes, 10 in
+crop-area claims). A planted claim should be judged \emph{contradicted}, either against the
+plan's own figures or against recent data. The planted errors measure detection; they are
+built against the decision rules, so they do not measure accuracy on real claims.
+
+\subsection{Human labels for real claims}
+\label{sec:labels}
+Each real claim is labelled by people who answer one question: \emph{is this plan statement
+still valid given the data and the plan text?} The label is \emph{supported},
+\emph{contradicted} or \emph{not enough evidence}. The labelling guide gives no numeric
+cut-offs, so that the labels do not simply copy the decision rules. With each claim the
+labeller sees the plan page and a printout of the observed data for that district, computed
+from the same series the checkers use: the onset date in every year 1981--2025 (first day
+from 1~June with at least 20~mm over three days, searched to 30~September), seasonal
+rainfall and rainy days, or crop area around plan time (2010--12) and recently (2020--22).
+The printout contains no system output. We checked it against the values the agents' tools
+returned for the same claims; they agree exactly for rainfall, yearly onset and crop area.
+
+Two labellers take part, neither of whom wrote the decision rules, the claims or the
+checkers, and neither of whom saw any system output: a team member and a volunteer from
+outside the team. Labels made with AI help are recorded separately and not used. Both label
+a pilot of 40 claims (8 per type). We report raw agreement, Cohen's~$\kappa$ and Gwet's AC1,
+which is less affected by skewed label distributions~\cite{gwet2008ac1}, before any
+discussion. The remaining 160 claims are split between the two labellers, with 16 labelled
+by both. A third team member, who built the claim set but does not label, settles every
+disagreement from the printout and the page without seeing system outputs; the adjudicated
+label is final.
+% RESULT (fill in): pilot: raw agreement __%, kappa __, AC1 __; overlap: __/16 agree; __ adjudicated.

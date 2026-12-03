@@ -1,0 +1,72 @@
+% Person 3 -- Paper section 3: Data (sowing-window dataset). IEEEtran conference format.
+% Include with \input{data_section}. Numbers from verified_sowing_claims.csv, normal_onset_weeks.csv,
+% missed_sowing_windows.csv, corrections_log.csv (p3/verify_sowing.py, p3/onset_weeks.py; 2 Dec 2026).
+% 2 Dec: human 356/356 ok (P1 99, P3 257); AI-assisted 273 (P4; 3 unclear = rule questions, decided).
+% 3 Dec: team voted to add the 24 missed dated windows (356 -> 380; P2, P4/P5, P3). Numbers below are v2.1.
+% TODO: human check of the 24 added windows (P1) and the human-human 50-claim double check; add both,
+%       re-check every number below.
+% Needs \cite{gebru2021datasheets} in refs.bib (Gebru et al., Datasheets for Datasets, CACM 64(12), 2021).
+
+\section{Data}
+\label{sec:data}
+
+\subsection{Contingency plans and sowing windows}
+We use the District Agriculture Contingency Plans of four states with contrasting
+monsoon regimes: Karnataka, Maharashtra, Rajasthan and Telangana (105 plans,
+published by ICAR-CRIDA~\cite{crida_plans}). Most plans were issued in 2011 (69 plans) or
+2012 (24); eleven Maharashtra plans carry no date, and one (Palghar) is a 2016 re-issue.
+Every plan follows the same template. Its table~1.12 gives the
+``start and end of normal sowing period'' for five major crops under four situations
+(Kharif or Rabi, rainfed or irrigated). We keep the \emph{rainfed Kharif} row, because
+these windows depend directly on the arrival of the south-west monsoon. This gives
+380 crop-specific sowing windows from 104 plans covering 103 census-2011 districts
+(Maharashtra 149, Karnataka 115, Rajasthan 83, Telangana 33) and 33 crops, led by
+pigeonpea, sorghum, maize and cotton. The Palghar plan copies the Thane plan's four
+windows, so 376 windows are unique. For each plan we also record the stated normal
+onset week of the south-west monsoon (table~1.2), which is needed to measure onset delay.
+
+\subsection{From printed text to dates}
+The windows are printed in free text, for example ``3rd week of June to 2nd week of
+July'', ``June IInd FN to July IInd FN'', ``15th June -- 10th July'' or ``Mid June to July
+end''. We convert them to calendar dates with fixed rules agreed before verification:
+weeks 1--3 are days 1--7, 8--14 and 15--21, and week~4 (or ``last week'') runs from
+day~22 to the end of the month; the first fortnight is days 1--15 and the second runs
+from day~16 to the end of the month; ``mid'' is days 15--21; exact days are used as
+printed; and a month name alone covers the whole month. Dates are then expressed as
+days of a non-leap year. The median window is 31 days long (interquartile range
+23--46) and starts on 15~June. For onset, exact days take precedence over a
+meteorological-week (MW) number, which takes precedence over a week phrase. Ten plans
+give a week phrase that disagrees with their own MW number (e.g. ``June 2nd week
+(MW~23)'', where MW~23 is 4--10~June); we use the MW dates and flag the conflict.
+
+\subsection{Verification}
+The windows were first extracted by a deterministic, rule-based table parser (no LLM).
+Each one was then verified against its source page in three ways. First, the quoted
+cell occurs verbatim in the page text (356/356). Second, the crop equals the column
+header above that cell. Third, the dates were re-derived from the printed text with
+the rules above. The sowing table of every plan was also compared visually with the
+extracted rows, with AI assistance. A second team member then re-checked every extracted
+window against its page by hand: all 356 were confirmed. % TODO: + the 24 added windows (P1) Independently, 273 claims were
+also re-checked with AI assistance (no errors; three rows needed a rule decision); we
+report this separately. All corrections are logged with the old value, new value and reason.
+
+Against the verified values, 350 of the 356 extracted windows (98.3\%) were fully
+correct. Two had the wrong crop: in one plan the parser took the label ``onset of
+monsoon'' as the crop name. Four used a different reading of ``mid June''. A further
+107 windows (30\%) printed exact days that the extractor had reduced to week
+numbers; the exact days are restored. The check also found 24 dated rainfed Kharif
+windows that the parser missed (recall 356/380 = 93.7\%). These are in layouts it did
+not read: the crop name written inside the cell, the header and rows split across two
+pages, roman-numeral fortnights, or merged cells. We read them from the page images,
+convert them with the same rules and add them to the dataset, marked as added. Eight
+further windows are released separately: five (Pali) are printed as separate
+``start'' and ``end'' rows whose water regime is unclear, and three start ``at onset of
+monsoon''. Eleven windows are flagged for the analysis: four duplicates, five
+ambiguous phrases (e.g.\ ``June -- June last week''; ``2rd week''), one non-existent
+``6th week of August'', and one window that ends in January, kept as printed.
+
+\subsection{Release}
+The dataset contains the verified windows, onset weeks, missed windows and the corrections
+log, with the plan page and source URL for every row and a datasheet~\cite{gebru2021datasheets}.
+The plans carry no explicit licence. ICAR's open-access policy allows reuse for research,
+so we release only derived values and short quotations, not the plan documents.
