@@ -10,7 +10,8 @@
    -> data/processed/eval/final_labels_real.csv: eval_id, claim_id, claim_type, label, basis
    (agreed / adjudicated / single), n_labellers; once all 200 are in, also answer_key_300.csv (+ the 100 planted
    expected labels, column source = real / planted). Score the full prediction files with P4's script:
-       python score_by_eval_id.py --key answer_key_300.csv --pred agents=eval_labels_agents.csv --key-claim-col claim_id
+       python score_by_eval_id.py --key answer_key_300.csv --pred agents=eval_labels_agents.csv \n           --key-claim-col claim_id --pred-claim-col claim_ids
+   P4 reports planted (source = planted) and real (source = real) claims separately.
    Stops if a disagreement has no adjudicated label. Claims nobody has labelled yet are reported, not written.
 """
 import csv

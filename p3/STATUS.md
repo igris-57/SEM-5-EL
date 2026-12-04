@@ -9,7 +9,7 @@ plus the report's Introduction and Related Work. Full history: `p3/WORKLOG.md`.
 |---|---|---|
 | Sowing-window dataset v2.1 | Done: 380 rainfed Kharif windows (376 unique), 104 plans, 103 districts; 356 extracted + 24 missed windows added (team vote, 3 Dec) | `p3/verify_sowing.py` → `verified_sowing_claims.csv` (Drive) |
 | Hand check against the PDF pages | 356/356 ok (P1 99, P3 257); the 24 added: pending (P1) | `DOCS/checklists/` |
-| 50-claim human–human double check | Pending: P4 17 RJ/TS rows, P1 33 MH/KA rows | `check_double_check_33_Maharashtra_Karnataka.html` |
+| 50-claim human–human double check | 33/50 done (P1, 33/33 agree); 17 RJ/TS still need a second person | `check_double_check_33_Maharashtra_Karnataka.html` |
 | Datasheet, Data section (Section 3) | Done for v2.1; TODOs for the two pending checks | `DOCS/dataset/DATASHEET.md`, `p3/report/data_section.tex` |
 | Evaluation set (300 = 200 real + 100 planted) | Done (10 Nov) | `data/processed/eval/` (Drive) |
 | Labelling guide and sheets | Guide v0.3.1 (P1 + L2 label, P3 adjudicates); pilot 40, main 88 + 88 | `labelling_guide_v0.3.1.md`, `p3/make_labelling.py` |

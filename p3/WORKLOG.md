@@ -452,3 +452,46 @@ plan figures, planted claims, crop names (with P2), report Intro + Related work.
   RQ2 primary train +7.39 pp, test +1.55 pp, CI [0.587, 2.507], Wilcoxon p = 0.00163 (41/16/318); sensitivity test +1.54.
   Set labels/validation counts updated (375/376/380), all checks pass. P2 docs updated. -> DOCS/P2_v2.1_380_2026-12-03(.zip).
   Installed pyshp, shapely, tabulate (P2 requirements). Paper text by P3 quotes none of P2's numbers.
+
+## 3 Dec 2026 (late) - four extra tasks, commit
+- score_labels.py: BUG FIX - main sheets give the same overlap claim different item ids (M1xx / M2xx), so
+  pairing by item_id found no overlap; now pairs by eval_id via the key. New p3/adjudicate.py (disagreement
+  sheet for P3; final_labels_real.csv + answer_key_300.csv; tested with P4's score_by_eval_id.py incl.
+  claim-id check, fake-label outputs deleted). tests/test_labels.py; 92 tests pass.
+- LaTeX static check (no TeX installed): 3 .tex files: braces, envs, cites, labels OK, no non-ASCII.
+- DOCS/release_v2.1_draft(.zip): 4 CSVs (human_check names -> roles), README, DATASHEET, rules, LICENSE (CC BY 4.0),
+  ZENODO_UPLOAD_P3_ONLY.md (checklist + form text; not for upload).
+- MAINEL_DRIVE_DATA: v2.1 dataset files + DATASHEET copied, README.txt update (user uploads to Drive).
+- STATUS.md: Phase 3 table. .gitignore: dataset files and DOCS hand-overs.
+- Commit 432d658 on NEW branch `sathvik` (user's choice), pushed to origin/sathvik; main untouched.
+
+## 4 Dec 2026 - P4/P5 message (Satwik)
+- 17 RJ/TS double-check rows: P4 did not do them; first check was P1, so P3 does the second check by hand
+  (blank sheet from P4). STATUS + DATASHEET (dataset, release draft, Drive copy): "P4: 17" -> "P3: 17".
+- Onset 30 Sep: P4/P5 vote yes. eval_set_section.tex: comment that "agree exactly ... onset" holds only with
+  30 Sep (31 Aug code differs in 15 district-years, 9 districts).
+- adjudicate.py docstring: score command needs --pred-claim-col claim_ids; P4 reports planted and real separately.
+- intro_related.tex contributions as P4 asked: "agents may not compute numbers, and code checks every number
+  they state"; baseline = rules-only version of P4's system; citation validity; time and tokens per plan;
+  freshness for 5 pilot districts; dashboard + code release not claimed (TODO). RQ line reworded the same way.
+- Not quoting the 11 Nov agent planted result or Wilson CIs: checked, no P3 file quotes either.
+- texcheck OK, 92 tests pass.
+
+- Zipped all P3 work for the user to upload: I:/SEM5/EL/P3_work_2026-12-04.zip (1220 files, 45 MB; no raw data, no received teammate folders, no .git).
+- Added DOCS/P3_status_for_team.md (done + waiting-on table) to the zip root.
+
+## 4 Dec 2026 - P1 files received; onset vote dropped
+- Saved to DOCS/checklists/returned/: check_missed_24_SHIVAKUMAR.csv (24 ok; Dharwad soybean note "1 Jun to 14 Jul",
+  ours 1-15 Jul by the fortnight rule, P1 marked ok), check_double_check_33_Maharashtra_Karnataka_SHIVAKUMAR.csv (33 ok).
+- Rebuilt: verify_sowing --with-missed --apply. Only change: human_check of the 24 (now 380/380 ok). Double check
+  human-human 33/50, 33/33 agree. Other 3 CSVs byte-identical. 92 tests pass.
+- DATASHEET (dataset, release, Drive), data_section.tex, release README/Zenodo notes/data, STATUS updated.
+  BUG FIX data_section.tex: an inline "% TODO" had commented out "Independently, 273 claims were".
+- Pilot labels P1 -> DOCS/labelling/returned/labels_pilot_P1.csv: 39/40 labelled (P03 blank, Claim!=PDF ticked;
+  P12 ticked but Ajmer wheat 16.6 matches page 4). No second labeller yet, so no kappa. adjudicate final ->
+  final_labels_real.csv 39/200 (basis single). adjudicate_pilot_P1.html = 1 page check (P12).
+- Onset vote dropped (user): 30 Sep adopted; removed vote from eval_set_section.tex comments and status table.
+- P3_status_for_team.md: table now 5 rows (L2 pilot, P1 main + P03, L2 name, P4/P5 agent run, licence/authors).
+- Onset 30 Sep: P1 and P2 replied yes, so all agree. eval_set_section.tex comment updated. Satwik applies his patch.
+- Author order for Zenodo (user, 4 Dec): P4, P3, P5, P1, P2. Licence CC BY 4.0 asked in group.
+- Licence CC BY 4.0 agreed (4 Dec).

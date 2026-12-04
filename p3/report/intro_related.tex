@@ -3,6 +3,8 @@
 % Extractor numbers: review/claim_review_v2.xlsx (4 Nov 2026), scored BEFORE the fixes that
 % followed it, so the text says "an earlier version". Claim/planted counts: rebuild of 8 Nov.
 % TODO when Person 5 freezes results: add the headline agent-vs-baseline result to the contributions.
+% 4 Dec: contributions 3-4 reworded as P4/P5 asked (rules-only baseline, citation validity,
+%      time and tokens, dashboard/code release not claimed).
 % TODO team: contributions 2-4 (tests, agents, dashboard, open release) describe other people's
 %      work; check they match what was actually built before submitting.
 % Labels stay described as "labelled with AI assistance" (no hand check was done; the 30-row
@@ -55,7 +57,7 @@ a \emph{Synthesizer} turns the labels into a 0--100 freshness score for each dis
 
 We ask: \emph{can tool-using LLM agents, which turn plan text into testable claims and
 check them against rainfall and crop records, find outdated plan assumptions more
-accurately than a rule-based checker or a single LLM prompt?}
+accurately than a rules-only version of the same system or a single LLM prompt?}
 
 Our contributions are:
 \begin{itemize}
@@ -71,12 +73,13 @@ Our contributions are:
         district: seasonal rainfall, sowing-rain onset, dry spells, heavy-rain days,
         crop-area ranks and crop shifts in deficient years, with non-parametric tests
         corrected for testing many districts.
-  \item A multi-agent checker in which no agent computes a number, evaluated
-        against a rule-based checker, a single LLM prompt and an ablation without the
-        Verifier, using label F1, planted errors caught, wrong numbers per 100 claims,
-        citation accuracy and cost per plan.
+  \item A multi-agent checker in which agents may not compute numbers, and code
+        checks every number they state, evaluated against a rules-only version of the
+        same system, a single LLM prompt and an ablation without the Verifier, using
+        label F1, planted errors caught, wrong numbers per 100 claims, citation validity
+        (the cited tool output exists) and time and tokens per plan.
   \item A per-district freshness score with evidence-cited draft updates for
-        experts, shown on a map dashboard, with the data and code released openly.
+        experts, so far for five pilot districts. % TODO: a map dashboard and the code release are planned; add them only if done by submission.
 \end{itemize}
 
 Section~\ref{sec:related} reviews related work. The following sections describe the
