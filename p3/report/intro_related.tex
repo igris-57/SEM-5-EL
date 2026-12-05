@@ -2,7 +2,9 @@
 % IEEEtran conference format. Include with \input{intro_related} and add refs.bib.
 % Extractor numbers: review/claim_review_v2.xlsx (4 Nov 2026), scored BEFORE the fixes that
 % followed it, so the text says "an earlier version". Claim/planted counts: rebuild of 8 Nov.
-% TODO when Person 5 freezes results: add the headline agent-vs-baseline result to the contributions.
+% 5 Dec: headline from P4/P5 run (qwen3:14b, 30 Sep onset, DOCS/from_P4P5_2026-12-05): planted caught
+%   rules 97, single LLM 57, agents no Verifier 65, full 85 (Clopper-Pearson CIs checked by P3);
+%   wrong numbers/100 claims: full 0.33, no Verifier 1.0, single 12.0. TODO: add real-claim result when P4 sends it.
 % 4 Dec: contributions 3-4 reworded as P4/P5 asked (rules-only baseline, citation validity,
 %      time and tokens, dashboard/code release not claimed).
 % TODO team: contributions 2-4 (tests, agents, dashboard, open release) describe other people's
@@ -77,7 +79,11 @@ Our contributions are:
         checks every number they state, evaluated against a rules-only version of the
         same system, a single LLM prompt and an ablation without the Verifier, using
         label F1, planted errors caught, wrong numbers per 100 claims, citation validity
-        (the cited tool output exists) and time and tokens per plan.
+        (the cited tool output exists) and time and tokens per plan. On 100 planted
+        errors the full system caught 85 (95\% CI 76.5--91.4), against 57 for a single
+        prompt and 65 without the Verifier, and stated 0.33 wrong numbers per 100
+        claims against 12.0 for a single prompt. The rules-only version caught 97,
+        as expected, since the planted errors are built against the same rules.
   \item A per-district freshness score with evidence-cited draft updates for
         experts, so far for five pilot districts. % TODO: a map dashboard and the code release are planned; add them only if done by submission.
 \end{itemize}

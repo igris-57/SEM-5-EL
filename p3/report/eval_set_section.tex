@@ -2,8 +2,12 @@
 % IEEEtran conference format. Include with \input{eval_set_section}.
 % Numbers from data/processed/eval/eval_set_draft.csv (p3/evalset.py, seed 2026), labelling_guide_v0.3.1.md,
 % p3/make_labelling.py (seed 20261204). Draft 3 Dec 2026.
-% TODO after the pilot: kappa, AC1, raw agreement (python -m p3.score_labels), adjudication counts.
-% TODO team: name L2 in the acknowledgements, or say "a volunteer outside the team".
+% 4 Dec: all 200 labelled (P1 128, P2 128, 56 by both). Numbers: python -m p3.score_labels;
+%   data/processed/eval/labels_by_labeller.csv. Main sheets were labelled before the pilot was scored.
+% Keys: data/processed/eval/answer_key_planted_100.csv, answer_key_real_P1.csv, answer_key_real_P2.csv,
+%   answer_key_real_gold56.csv (22 agreed + 34 adjudicated by P3, incl. 1 page check), answer_key_300.csv.
+%   Adjudication: DOCS/labelling/returned/adjudicated_all.csv (P3, 4 Dec; all 34 supported, no notes recorded).
+% TODO team: name P2 (second labeller) in the acknowledgements if wanted.
 % 4 Dec: onset search to 30 Sep agreed by all (P1, P2, P3, P4/P5); P4's patch makes the tool code match.
 
 \subsection{Evaluation set}
@@ -32,15 +36,32 @@ from 1~June with at least 20~mm over three days, searched to 30~September), seas
 rainfall and rainy days, or crop area around plan time (2010--12) and recently (2020--22).
 The printout contains no system output. We checked it against the values the agents' tools
 returned for the same claims; they agree exactly for rainfall, yearly onset and crop area.
-% NOTE (P4, 4 Dec): needs P4's 30 Sep patch applied (31 Aug code differs in 15 district-years, 9 districts).
+% 5 Dec: P4's 30 Sep patch applied (run_info.json onset = 30sep). P4 had checked: identical in all 4,230 district-years.
 
-Two labellers take part, neither of whom wrote the decision rules, the claims or the
-checkers, and neither of whom saw any system output: a team member and a volunteer from
-outside the team. Labels made with AI help are recorded separately and not used. Both label
-a pilot of 40 claims (8 per type). We report raw agreement, Cohen's~$\kappa$ and Gwet's AC1,
-which is less affected by skewed label distributions~\cite{gwet2008ac1}, before any
-discussion. The remaining 160 claims are split between the two labellers, with 16 labelled
-by both. A third team member, who built the claim set but does not label, settles every
-disagreement from the printout and the page without seeing system outputs; the adjudicated
-label is final.
-% RESULT (fill in): pilot: raw agreement __%, kappa __, AC1 __; overlap: __/16 agree; __ adjudicated.
+Two team members label, neither of whom wrote the claims, the decision rules or the agent
+system, and neither of whom saw any system output. Labels made with AI help would be recorded
+separately; none were reported. Both labelled a pilot of 40 claims (8 per type). The remaining
+160 claims were split between them, with 16 labelled by both, so 56 claims have two labels.
+The main sheets were labelled at the same time as the pilot, so the guide was not revised in
+between. We report raw agreement, Cohen's~$\kappa$ and Gwet's AC1, which is less affected by
+skewed label distributions~\cite{gwet2008ac1}, before any discussion.
+
+Agreement was low. On the 40 pilot claims raw agreement was 52.5\% ($\kappa = 0.25$,
+AC1 $= 0.32$); on all 56 double-labelled claims it was 41\% ($\kappa = 0.15$, AC1 $= 0.15$),
+well below the usual $\kappa \geq 0.70$. It was highest for sowing windows (7/11) and normal
+rainfall (6/11) and lowest for onset (2/12). The difference is systematic rather than random:
+one labeller judged 73\% of their claims supported, the other 25\%, and the second used
+\emph{not enough evidence} for 34\% of claims, mostly where the yearly values vary widely
+(``cannot generalize''). Most disagreements are therefore about how much year-to-year variation
+a statement such as ``onset in the second week of June'' can tolerate, a judgement the guide
+deliberately leaves to the reader. Whether a plan statement is still valid is thus itself
+uncertain for many real claims, which is a finding about the task, not only about the labels.
+
+We draw three consequences. First, the 100 planted errors, whose answers are known, are the
+primary benchmark for detection. Second, on real claims we report each system's agreement with
+each labeller separately (128 claims each). Third, a third team member, who built the claim set but did not label, settled the 33
+disagreements from the printout and the plan page without seeing system outputs. All 33 were
+settled as \emph{supported}, including three on which neither labeller had chosen it, so the
+resulting 56-claim gold set (22 agreed, 34 settled including one page check) is mostly
+supported (46 supported, 8 contradicted, 2 not enough evidence). We therefore also report the
+22 agreed claims on their own.
